@@ -9,12 +9,7 @@ import { Suspense, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { AuthFormError } from '@/components/auth/auth-form-error';
 import { GOOGLE_ERRORS, GoogleSignIn } from '@/components/auth/google-sign-in';
-import {
-  PendingLabel,
-  SlowStartNote,
-  usePendingMessage,
-  type PendingStep,
-} from '@/components/auth/pending-status';
+import { PendingLabel, usePendingMessage, type PendingStep } from '@/components/auth/pending-status';
 import { Button } from '@/components/ui/button';
 import { Field, Input, fieldAria } from '@/components/ui/form-controls';
 import { Card } from '@/components/ui/surface';
@@ -23,9 +18,10 @@ import { ApiError, authApi } from '@/lib/api-client';
 const SIGN_IN_STEPS: PendingStep[] = [
   { after: 0, text: 'Signing in…' },
   { after: 4, text: 'Verifying your credentials…' },
-  { after: 10, text: 'Waking up the platform…' },
-  { after: 20, text: 'Loading your dashboard…' },
-  { after: 35, text: 'Almost there…' },
+  { after: 9, text: 'Securing your session…' },
+  { after: 16, text: 'Loading battery passports…' },
+  { after: 25, text: 'Preparing your dashboard…' },
+  { after: 38, text: 'Almost there…' },
 ];
 
 /** Only allow same-site relative redirects after login. */
@@ -112,7 +108,6 @@ function LoginForm() {
         <Button type="submit" className="mt-2 w-full" loading={isSubmitting}>
           {pendingMessage ? <PendingLabel text={pendingMessage} /> : 'Sign in'}
         </Button>
-        <SlowStartNote active={isSubmitting} />
       </form>
 
       <GoogleSignIn next={params.get('next') ?? undefined} />

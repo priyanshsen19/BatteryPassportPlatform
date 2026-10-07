@@ -11,12 +11,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { AuthFormError } from '@/components/auth/auth-form-error';
 import { GoogleSignIn } from '@/components/auth/google-sign-in';
-import {
-  PendingLabel,
-  SlowStartNote,
-  usePendingMessage,
-  type PendingStep,
-} from '@/components/auth/pending-status';
+import { PendingLabel, usePendingMessage, type PendingStep } from '@/components/auth/pending-status';
 import { Button } from '@/components/ui/button';
 import { Field, Input, fieldAria } from '@/components/ui/form-controls';
 import { Card } from '@/components/ui/surface';
@@ -33,17 +28,19 @@ type AccountType = (typeof ACCOUNT_TYPES)[number]['value'];
 const SIGN_UP_STEPS: PendingStep[] = [
   { after: 0, text: 'Creating your account…' },
   { after: 4, text: 'Saving your details securely…' },
-  { after: 10, text: 'Waking up the platform…' },
-  { after: 20, text: 'Preparing your dashboard…' },
-  { after: 35, text: 'Almost there…' },
+  { after: 9, text: 'Setting up your workspace…' },
+  { after: 16, text: 'Loading battery passports…' },
+  { after: 25, text: 'Preparing your dashboard…' },
+  { after: 38, text: 'Almost there…' },
 ];
 
 const ADMIN_SIGN_UP_STEPS: PendingStep[] = [
   { after: 0, text: 'Checking your access code…' },
   { after: 4, text: 'Creating your admin account…' },
-  { after: 10, text: 'Waking up the platform…' },
-  { after: 20, text: 'Preparing your dashboard…' },
-  { after: 35, text: 'Almost there…' },
+  { after: 9, text: 'Setting up admin access…' },
+  { after: 16, text: 'Loading battery passports…' },
+  { after: 25, text: 'Preparing your dashboard…' },
+  { after: 38, text: 'Almost there…' },
 ];
 
 const formSchema = registerSchema
@@ -212,7 +209,6 @@ export default function RegisterPage() {
             'Create account'
           )}
         </Button>
-        <SlowStartNote active={isSubmitting} />
       </form>
 
       {accountType === 'user' && <GoogleSignIn />}
