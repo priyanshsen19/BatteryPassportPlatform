@@ -92,6 +92,10 @@ references.
   with the full event context and the API call still succeeds; the passport is not rolled back.
   A transactional outbox would make delivery guaranteed and is the natural next step for
   production.
+- Kafka is optional for the passport service: it starts and serves passports while the broker is
+  unreachable and keeps connecting in the background. Until the first connection, `/health` reports
+  `"kafka": "down"` without becoming unhealthy; a broker lost later shows up as publish errors in
+  the log. Events for changes made in the meantime are logged, not sent.
 - The notification service consumes with its own consumer group, validates every message
   against the shared Zod event schema, skips malformed messages (logging them) so one bad record
   cannot block a partition, and ignores redelivered events with an already-seen `eventId`.

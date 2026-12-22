@@ -21,7 +21,7 @@ async function main(): Promise<void> {
   }
 
   const publisher = new KafkaPassportEventPublisher(createKafkaClient(config.kafka, logger), logger);
-  await publisher.connect();
+  await publisher.start();
 
   const authClient = createAuthServiceClient({ ...config.authService, logger });
   const server = await startHttpServer(
