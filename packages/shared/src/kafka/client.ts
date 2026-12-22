@@ -67,8 +67,9 @@ export async function ensureTopic(
   logger: Logger,
 ): Promise<void> {
   const admin = kafka.admin();
-  await admin.connect();
   try {
+    // Inside the try: kafkajs leaves the socket open when the SASL login fails.
+    await admin.connect();
     const created = await admin.createTopics({ topics: [{ topic, numPartitions }], waitForLeaders: true });
     if (created) logger.info('Kafka topic created', { topic, numPartitions });
   } finally {

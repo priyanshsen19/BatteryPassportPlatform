@@ -32,6 +32,22 @@ afterAll(async () => {
   await mongod.stop();
 });
 
+describe('health', () => {
+  afterEach(() => {
+    publisher.connected = true;
+  });
+
+  it.each([
+    [true, 'up'],
+    [false, 'down'],
+  ])('stays healthy with Kafka connected=%s and reports it as %s', async (connected, kafka) => {
+    publisher.connected = connected;
+    const res = await request(app).get('/health');
+    expect(res.status).toBe(200);
+    expect(res.body).toMatchObject({ status: 'ok', dependencies: { mongodb: 'up' }, kafka });
+  });
+});
+
 describe('authentication', () => {
   it('returns 401 without a token', async () => {
     const res = await request(app).get(`/api/passports/${new mongoose.Types.ObjectId()}`);

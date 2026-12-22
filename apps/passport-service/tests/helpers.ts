@@ -26,6 +26,7 @@ export const fakeVerifyToken: TokenVerifier = async (token) => {
 export class RecordingPublisher implements PassportEventPublisher {
   events: PassportEvent[] = [];
   failNext = false;
+  connected = true;
 
   async publish(eventType: PassportEventType, passportId: string): Promise<PassportEvent> {
     if (this.failNext) {
@@ -38,7 +39,7 @@ export class RecordingPublisher implements PassportEventPublisher {
   }
 
   isConnected(): boolean {
-    return true;
+    return this.connected;
   }
 }
 

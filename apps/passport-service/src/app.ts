@@ -25,10 +25,10 @@ export function createApp({ publisher, verifyToken }: AppDependencies): Express 
     corsOrigins: config.corsOrigins,
     openApiSpec,
     jsonBodyLimit: '256kb',
-    healthChecks: () => ({
-      mongodb: isMongoConnected() ? 'up' : 'down',
-      kafka: publisher.isConnected() ? 'up' : 'down',
-    }),
+    healthChecks: () => ({ mongodb: isMongoConnected() ? 'up' : 'down' }),
+    // Passports work without Kafka, so an outage is reported but does not make the service
+    // unhealthy (hosting platforms reject deploys and stop traffic on a failing health check).
+    healthInfo: () => ({ kafka: publisher.isConnected() ? 'up' : 'down' }),
   });
 
   const controller = createPassportController(createPassportService(publisher));
